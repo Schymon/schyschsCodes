@@ -1,0 +1,12 @@
+name = "code-inbox"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# Routing to this Worker is configured in the Cloudflare dashboard
+# (Compute > Email Service > Email Routing > Routing Rules), NOT here:
+#   Email pattern: codes  (for codes@yourdomain.com)
+#   Action: "Send to a Worker" -> code-inbox
+#
+# Secrets (same INGEST_SECRET as the container, plus the ingest URL):
+#   npx wrangler secret put INGEST_SECRET
+#   npx wrangler secret put INGEST_URL

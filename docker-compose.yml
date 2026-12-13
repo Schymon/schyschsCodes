@@ -1,0 +1,19 @@
+services:
+  code-inbox:
+    image: schymon/code-inbox:latest
+    container_name: code-inbox
+    restart: unless-stopped
+    environment:
+      - INGEST_SECRET=${INGEST_SECRET}
+      - PUBLIC_TOKEN=${PUBLIC_TOKEN}
+    volumes:
+      - '/opt/code-inbox/data:/app/data'
+      - '/opt/code-inbox/config:/app/config'
+    ports:
+      - '3050:3050'
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:3050/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s

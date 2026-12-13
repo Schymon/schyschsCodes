@@ -1,0 +1,19 @@
+{
+  "senders": {
+    "allow": ["disneyplus@trx.mail2.disneyplus.com"],
+    "allowDomains": []
+  },
+  "typeAllow": {
+    "subject": ["passcode", "code", "bestatigung", "haushalt"],
+    "body": ["einmaliger passcode", "passcode", "verifiziere", "dein code"]
+  },
+  "resetBlocklist": {
+    "subject": ["reset", "password", "passwort", "forgot", "vergessen", "change-password", "recover", "wiederherstellen"],
+    "body": ["reset", "password", "passwort", "forgot", "vergessen", "change-password", "recover", "wiederherstellen"]
+  },
+  "code": {
+    "pattern": "\\b\\d{6}\\b",
+    "normalize": [" ", "-"]
+  },
+  "expireMinutes": 15
+}
